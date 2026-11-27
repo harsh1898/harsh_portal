@@ -305,6 +305,7 @@ nav {
 
 .hero-content {
     flex: 1;
+    min-width: 0;
 }
 
 .hero-image {
@@ -350,10 +351,11 @@ nav {
 }
 
 .hero h1 {
-    font-size: 5.5rem;
+    font-size: 3rem;
     line-height: 1.1;
     margin-bottom: 1.5rem;
     font-weight: 800;
+    white-space: nowrap;
 }
 
 .hero h1 span#typewriter {
@@ -486,8 +488,8 @@ nav {
 
 /* Section Headers */
 .section-title {
-    font-size: 3rem;
-    margin-bottom: 4rem;
+    font-size: 2.25rem;
+    margin-bottom: 3rem;
     position: relative;
     display: inline-block;
     font-weight: 800;
@@ -529,6 +531,12 @@ nav {
     border-radius: 50%;
     z-index: 1;
     transition: var(--transition);
+}
+
+.timeline-item.current-timeline::before {
+    background: var(--accent-color);
+    border: 3px solid var(--accent-color);
+    box-shadow: 0 0 0 5px var(--ai-glow);
 }
 
 .company-logo {
@@ -651,6 +659,36 @@ textarea.form-input {
     color: white;
 }
 
+/* Tech Expertise grid */
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.25rem;
+    align-items: stretch;
+}
+
+.tech-grid .glass-card {
+    min-height: 390px;
+    height: 100%;
+    padding: 1.5rem;
+}
+
+.tech-grid h4 {
+    min-height: 48px;
+}
+
+.tech-grid .skills-grid {
+    align-content: flex-start;
+    align-items: flex-start;
+    gap: 0.55rem;
+    margin-top: 1rem;
+}
+
+.tech-grid .skill-badge {
+    padding: 0.45rem 0.8rem;
+    font-size: 0.8rem;
+}
+
 /* Footer */
 footer {
     padding: 100px 0;
@@ -668,12 +706,16 @@ footer {
     }
 
     .hero h1 {
-        font-size: 3.8rem;
+        font-size: 4.25rem;
     }
 
     .image-wrapper {
         width: 300px;
         height: 300px;
+    }
+
+    .tech-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
@@ -683,10 +725,38 @@ footer {
     }
 
     .hero h1 {
-        font-size: 3rem;
+        font-size: clamp(1.5rem, 7vw, 1.9rem);
+        white-space: nowrap;
     }
 
     .nav-links {
         display: none;
+    }
+
+    .tech-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .tech-grid .glass-card {
+        min-height: 320px;
+        padding: 1.25rem;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+        margin-bottom: 2.25rem;
+    }
+
+    .section-title::after {
+        width: 48px;
+        height: 4px;
+        bottom: -10px;
+    }
+}
+
+@media (max-width: 420px) {
+    .tech-grid {
+        grid-template-columns: 1fr;
     }
 }
